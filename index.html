@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        <title>Satsuma Bulletin Boards</title>
+    </header>
+    <body>
+        <br>
+        <center>
+            <a href="/index.html">
+                <img src="/assets/images/logo.gif">
+            </a>
+        </center>
+        <div class="main">
+        </div>
+        <script src="data.js"></script>
+        <script type="text/javascript">
+            console.log(threads);
+            var container = document.querySelector('.main');
+            for (let thread of threads) {
+                var html = `
+                    <div class="row">
+                        <a href="/thread.html?id=${thread.id}">
+                            <h4 class="title">
+                                ${thread.title}
+                            </h4>
+                            <div class="bottom">
+                                <p class="timestamp">
+                                    ${new Date(thread.date).toLocaleString()}
+                                </p>
+
+                                <p class="comment-count">
+                                    ${thread.comments.length} comments
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                `
+                container.insertAdjacentHTML('beforeend', html);
+            }
+        </script>
+        <style>
+
+            body {
+                margin: 10px 60px;
+                max-width: 670px;
+                margin: 0 auto;
+                font: 11pt "MS PGothic", Tahoma, Verdana;
+                background-image: url("/assets/images/bg.jpg");
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            h1, h4, ol {
+                margin: 0;
+            }
+
+            h4 {
+                font-weight: normal;
+            }
+            p {
+                margin: 5px 0;
+            }
+
+            .main {
+                padding: 16px 15px;
+                h4, p {
+                    margin-left: 15px;
+                }
+                .comment-count {
+                    margin-left: 0px;
+                }
+            }
+
+            .row {
+                width: 640px;
+                height: 48px;
+                background-image: url("/assets/images/thread_bg2.png");
+            }
+
+            .bottom {
+                display: flex;
+                color: grey;
+                font-size: 12px;
+            }
+
+            .timestamp {
+                padding-right: 10px;
+            }
+        </style>
+    </body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        <title>Satsuma Bulletin Boards</title>
+    </header>
+    <body>
+        <br>
+        <center>
+            <a href="/index.html">
+                <img src="/assets/images/logo.gif">
+            </a>
+        </center>
+        <div class="header">
+        </div>
+        <textarea></textarea>
+        <button>Add comment</button>
+        <div class="comments">
+        </div>
+        <script src="data.js"></script>
+        <script type="text/javascript">
+            var id = window.location.search.slice(1);
+            var id = id.replace("id=","")
+            var thread = threads.find(t => t.id == id);
+            var header = document.querySelector('.header');
+            var headerHtml = `
+                <h4 class="title">
+                    ${thread.title}
+                </h4>
+                <div class="bottom">
+                    <p class="timestamp">
+                        ${new Date(thread.date).toLocaleString()}
+                    </p>
+                    <p class="comment-count">
+                        ${thread.comments.length} comments
+                    </p>
+                </div>
+            `
+            header.insertAdjacentHTML('beforeend', headerHtml)
+
+            function addComment(comment) {
+                var commentHtml = `
+                    <div class="comment">
+                        <div class="top-comment">
+                            <p class="user">
+                                ${comment.author}
+                            </p>
+                            <p class ="comment-ts">
+                                ${new Date(comment.date).toLocaleString()}
+                            </p>
+                        </div>
+                        <div class="comment-content">
+                            ${comment.content}
+                        </div>
+                    </div>
+                `
+                comments.insertAdjacentHTML('beforeend', commentHtml);
+
+                var btn = document.querySelector('button');
+                btn.addEventListener('click', function() {
+                    var txt = document.querySelector('textarea');
+                    var comment = {
+                        content: txt.value,
+                        date: Date.now(),
+                        author: ''
+                    }
+                    addComment(comment);
+                    txt.value = '';
+                    thread.comments.push(comment);
+                    localStorage.setItem('threads', JSON.stringify(threads));
+                })
+            }
+
+            var comments = document.querySelector('.comments');
+            for (let comment of thread.comments) {
+                addComment(comment);
+            }
+        </script>
+        <style>
+            body {
+                margin: 10px 60px;
+                max-width: 640px;
+                margin: 0 auto;
+                font: 11pt "MS PGothic", Tahoma, Verdana;
+                background-image: url("/assets/images/bg.jpg");
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            h1, h4, ol {
+                margin: 0;
+            }
+
+            p {
+                margin: 5px 0;
+            }
+
+            textarea {
+                width: 80%;
+                height: 80px;
+            }
+
+            button {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .top-bar {
+                background-color: #F8A90A;
+                padding: 0 40px;
+            }
+
+            .main {
+                background-color: #F6F6EF;
+                padding: 16px 15px;
+                h4, p {
+                    margin-left: 15px;
+                }
+                .comment-count {
+                    margin-left: 0px;
+                }
+            }
+
+            .comments {
+                margin: 40px 0;
+            }
+
+            .row {
+                width: 640px;
+                height: 48px;
+                background-image: url("/assets/images/thread_bg2.png");
+            }
+
+            .comment {
+                padding: 0 15px;
+                width: 610px;
+                height: 128px;
+                background-image: url("/assets/images/comment_bg.png");
+            }
+
+            .bottom, .top-comment {
+                display: flex;
+                color: grey;
+                font-size: 12px;
+            }
+
+            .timestamp {
+                padding-right: 10px;
+            }
+
+            .comment-ts {
+                margin-left: 10px;
+            }
+
+            .header {
+                background: #F8A90A;
+            }
+        </style>
+    </body>
+</html>
